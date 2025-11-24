@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
   Modal,
+  Image,
 } from 'react-native';
 
 export default function App() {
@@ -23,7 +24,11 @@ export default function App() {
   function Lobby() {
     return (
       <SafeAreaView style={styles.container}>
-        <Text style={[styles.title, { marginTop: 100}]}>Expo APP</Text>
+        <Image 
+          source={require('./assets/images.jpeg')} 
+          style={styles.lobbyImage}
+        />
+        <Text style={[styles.title, { marginTop: 20}]}>Expo APP</Text>
         <Text style={[styles.sub, { marginTop: 35 }]}>Faça aqui o seu sorteio</Text>
         <View style={{ height: 100 }} />
         <TouchableOpacity style={[styles.button, { alignSelf: 'center', paddingHorizontal: 20 }]} onPress={() => setScreen('Main')}>
@@ -160,6 +165,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f7f7f8' },
+  lobbyImage: { width: 100, height: 100, alignSelf: 'center', marginTop: 40, borderRadius: 50 },
   title: { fontSize: 24, fontWeight: '700', marginBottom: 12, textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   input: {
